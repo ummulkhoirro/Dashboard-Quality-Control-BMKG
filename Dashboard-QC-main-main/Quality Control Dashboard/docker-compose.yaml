@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: bmkg_qc_db
+    restart: always
+    environment:
+      POSTGRES_USER: bmkg_user
+      POSTGRES_PASSWORD: bmkg_password
+      POSTGRES_DB: bmkg_qc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bmkg_user -d bmkg_qc_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: bmkg_qc_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://bmkg_user:bmkg_password@db:5432/bmkg_qc_db
+      SQL_ECHO: "false"
+    volumes:
+      - ./data:/app/data:ro
+
+  frontend:
+    build: ./frontend
+    container_name: bmkg_qc_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

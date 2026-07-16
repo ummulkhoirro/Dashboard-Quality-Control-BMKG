@@ -1,0 +1,37 @@
+{
+    "metadata": {
+        "source": "data_pkl_meteorologi.csv",
+        "total_records": 0,
+        "start_date": null,
+        "end_date": null
+    },
+
+    "temperature": {
+        "max": null,
+        "min": null,
+        "average": null
+    },
+
+    "humidity": {
+        "max": null,
+        "min": null,
+        "average": null
+    },
+
+    "rainfall": {
+        "total": 0,
+        "max_daily": 0,
+        "rainy_days": 0
+    },
+
+    "wind": {
+        "avg_speed": 0,
+        "max_speed": 0
+    },
+
+    "solar_radiation": {
+        "average": 0
+    },
+
+    "timeseries": []
+}

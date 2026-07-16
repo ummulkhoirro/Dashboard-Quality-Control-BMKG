@@ -1,0 +1,61 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.pytest_cache/
+
+# =========================
+# Node.js / Frontend
+# =========================
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# System Files
+# =========================
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Database
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Data Files (PKL BMKG)
+# =========================
+data_raw/
+data_clean/
+*.csv
+*.xlsx
+*.xls
+
+# =========================
+# Logs & Output
+# =========================
+logs/
+*.log
+
+# =========================
+# Documentation & Analysis
+# =========================
+ANALISIS_*.md
+LAPORAN_*.md
+CATATAN_*.md
